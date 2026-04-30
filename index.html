@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow Pro | Enterprise Edition</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+
+    <div class="container">
+        <header>
+            <h1 style="color: var(--primary); font-size: 1.5rem;">FinanceFlow <span style="font-weight: 300; color: #94a3b8">PRO</span></h1>
+            <div style="display: flex; gap: 12px;">
+                <button onclick="exportCSV()" class="btn btn-outline" style="width: auto; padding: 10px 20px">Export</button>
+                <button onclick="openModal()" class="btn btn-outline" style="width: auto; color: var(--danger);">Reset</button>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card balance">
+                <p class="stat-label">Net Balance</p>
+                <p class="stat-value" id="balance">$0.00</p>
+            </div>
+            <div class="stat-card income">
+                <p class="stat-label">Total Inflow</p>
+                <p class="stat-value" id="income-total">$0.00</p>
+            </div>
+            <div class="stat-card expense">
+                <p class="stat-label">Total Outflow</p>
+                <p class="stat-value" id="expense-total">$0.00</p>
+            </div>
+            <div class="stat-card goal">
+                <div style="display: flex; justify-content: space-between;">
+                    <p class="stat-label">Savings Goal</p>
+                    <button onclick="setGoal()" style="background:none; border:none; color:var(--primary); cursor:pointer; font-size:0.7rem; font-weight:bold; text-decoration:underline;">EDIT</button>
+                </div>
+                <p class="stat-value" id="goal-target">$2,000</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="goal-progress"></div>
+                </div>
+                <p id="goal-text" style="font-size: 0.75rem; margin-top: 8px; color: var(--text-muted)">0% reached</p>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <aside>
+                <div class="card">
+                    <h3>New Transaction</h3>
+                    <form id="finance-form">
+                        <div class="form-group"><label>Description</label><input type="text" id="text" required></div>
+                        <div class="form-group"><label>Amount ($)</label><input type="number" id="amount" step="0.01" required></div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="category">
+                                <option value="Food">Food & Drink</option>
+                                <option value="Housing">Housing</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Type</label>
+                            <select id="type">
+                                <option value="expense">Expense (-)</option>
+                                <option value="income">Income (+)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Entry</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <div style="height: 200px;"><canvas id="ratioChart"></canvas></div>
+                </div>
+            </aside>
+
+            <main>
+                <div class="card">
+                    <h3>History</h3>
+                    <ul id="list" class="transaction-list"></ul>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal">
+            <h2>Reset Data?</h2>
+            <p style="margin: 20px 0;">All history will be lost.</p>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="closeModal()" class="btn btn-outline">Cancel</button>
+                <button onclick="clearData()" class="btn btn-primary" style="background:var(--danger)">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+<script src="script.js"></script>
+    
+</body>
+</html>
